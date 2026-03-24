@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para el Amor de mi Vida 💛</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+
+body {
+  min-height:100vh;
+  background:radial-gradient(ellipse at 30% 20%,#4a0030 0%,#1c0015 45%,#080008 100%);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Lato',sans-serif; overflow-x:hidden;
+  padding:16px 0;
+}
+
+#particles { position:fixed; inset:0; pointer-events:none; z-index:0; }
+.ptc { position:absolute; border-radius:50%; opacity:0; animation:ptcRise linear infinite; }
+@keyframes ptcRise {
+  0%{transform:translateY(100vh) scale(.4);opacity:0}
+  12%{opacity:.85}88%{opacity:.55}
+  100%{transform:translateY(-8vh) scale(1);opacity:0}
+}
+.hrt { position:fixed; opacity:0; pointer-events:none; z-index:0; animation:hrtRise linear infinite; }
+@keyframes hrtRise {
+  0%{transform:translateY(100vh) scale(.5);opacity:0}
+  14%{opacity:.9}88%{opacity:.45}
+  100%{transform:translateY(-8vh) scale(1.1);opacity:0}
+}
+
+/* ===== GIRASOL INTRO ===== */
+#scene-sunflower {
+  position:relative; z-index:10;
+  display:flex; flex-direction:column; align-items:center;
+  transition:opacity .5s, transform .5s;
+}
+.sf-wrap { cursor:pointer; display:flex; flex-direction:column; align-items:center; user-select:none; }
+.sf-svg { animation:sfBob 3s ease-in-out infinite alternate; display:block; }
+@keyframes sfBob { from{transform:rotate(-4deg) scale(1)} to{transform:rotate(4deg) scale(1.06)} }
+.sf-stem {
+  width:7px; height:85px; background:linear-gradient(to top,#3e6e14,#68a822);
+  border-radius:3px; margin-top:-4px; transform-origin:bottom;
+  animation:stemGrow 1.1s .2s cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes stemGrow { from{transform:scaleY(0)} to{transform:scaleY(1)} }
+.sf-hint {
+  color:rgba(255,228,140,.75); font-family:'Playfair Display',serif;
+  font-style:italic; font-size:.95rem; letter-spacing:2px; margin-top:18px;
+  animation:hintIn 1.6s 1.5s ease both, blinkPulse 2.2s 3.2s ease-in-out infinite;
+}
+@keyframes hintIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+@keyframes blinkPulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+/* ===== TARJETA ===== */
+#scene-card {
+  position:relative; z-index:10; display:none;
+  background:#fffdf5; border-radius:24px;
+  width:92vw; max-width:560px;
+  padding:28px 28px 26px;
+  box-shadow:0 0 60px rgba(245,200,66,.22),0 0 120px rgba(232,51,106,.13),0 28px 70px rgba(0,0,0,.55);
+  border:1.5px solid rgba(245,200,66,.3); overflow:hidden;
+}
+#scene-card::after {
+  content:''; position:absolute; top:-50%; left:-60%; width:35%; height:200%;
+  background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.1) 50%,transparent 60%);
+  animation:shimmer 7s ease-in-out infinite; pointer-events:none;
+}
+@keyframes shimmer { 0%{left:-60%} 100%{left:170%} }
+
+/* HEADER */
+.card-header {
+  text-align:center; font-family:'Playfair Display',serif;
+  font-size:.8rem; letter-spacing:5px; text-transform:uppercase;
+  color:#e8336a; margin-bottom:18px; opacity:0; transition:opacity .8s;
+}
+.hicon { display:inline-block; animation:hb 2.2s ease-in-out infinite; }
+@keyframes hb {
+  0%,100%{transform:scale(1)}20%{transform:scale(1.35)}28%{transform:scale(1)}42%{transform:scale(1.28)}56%{transform:scale(1)}
+}
+
+/* ===== LAYOUT INNER — DESKTOP: lado a lado | MÓVIL: árbol arriba ===== */
+.inner {
+  display:flex;
+  flex-direction:row;        /* desktop: lado a lado */
+  gap:18px;
+  align-items:flex-start;
+  margin-bottom:20px;
+}
+
+/* MENSAJE */
+.msg { flex:1; min-width:0; opacity:0; transition:opacity 1s; }
+.msg h2 {
+  font-family:'Playfair Display',serif; font-size:1.05rem;
+  color:#5a2d00; margin-bottom:11px; line-height:1.45;
+}
+.msg p  { font-size:.86rem; color:#6d482b; line-height:1.78; margin-bottom:9px; font-weight:300; }
+.firma  { margin-top:13px; font-family:'Playfair Display',serif; font-style:italic; font-size:.97rem; color:#e8336a; }
+
+/* ÁRBOL */
+.tree-wrap { flex-shrink:0; }
+.tree-wrap canvas { display:block; }
+
+/* CONTADOR */
+.counter-section {
+  border-top:1px solid rgba(245,200,66,.4);
+  padding-top:16px; text-align:center; opacity:0; transition:opacity 1s;
+}
+.counter-lbl { font-size:.68rem; letter-spacing:3px; text-transform:uppercase; color:#b07040; margin-bottom:8px; }
+.c-digits { display:flex; justify-content:center; align-items:center; gap:6px; flex-wrap:wrap; }
+.dblock { display:flex; flex-direction:column; align-items:center; }
+.dnum { font-family:'Playfair Display',serif; font-size:1.8rem; font-weight:700; color:#c9a000; line-height:1; min-width:2.6ch; text-align:center; }
+.dunit { font-size:.56rem; letter-spacing:1.5px; color:#b07040; text-transform:uppercase; margin-top:3px; }
+.dsep { font-family:'Playfair Display',serif; font-size:1.6rem; color:#ff6b9d; align-self:flex-start; padding-top:2px; }
+
+/* ===== RESPONSIVE MÓVIL ===== */
+@media (max-width:480px) {
+  body { padding:12px 0; align-items:flex-start; padding-top:20px; }
+
+  #scene-card {
+    width:auto;
+    padding:22px 18px 20px;
+    border-radius:20px;
+  }
+
+  .card-header {
+    font-size:.72rem; letter-spacing:4px; margin-bottom:14px;
+  }
+
+  /* en móvil: árbol arriba centrado, texto abajo */
+  .inner {
+    flex-direction:column;
+    align-items:center;
+    gap:14px;
+  }
+
+  /* árbol va primero gracias a order */
+  .tree-wrap { order:1; }
+  .msg       { order:2; width:100%; }
+
+  .msg h2 { font-size:.98rem; text-align:center; }
+  .msg p  { font-size:.84rem; text-align:center; }
+  .firma  { text-align:center; }
+
+  .dnum { font-size:1.55rem; }
+  .dsep { font-size:1.35rem; }
+  .c-digits { gap:4px; }
+}
+</style>
+</head>
+<body>
+<div id="particles"></div>
+<div id="hearts-c"></div>
+
+<!-- ESCENA 1: GIRASOL -->
+<div id="scene-sunflower">
+  <div class="sf-wrap" onclick="startReveal()">
+    <svg class="sf-svg" width="150" height="150" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="80" cy="26" rx="11" ry="23" fill="#f5c842" transform="rotate(0 80 80)"/>
+      <ellipse cx="80" cy="26" rx="11" ry="23" fill="#f5c842" transform="rotate(30 80 80)"/>
+      <ellipse cx="80" cy="26" rx="11" ry="23" fill="#f5c842" transform="rotate(60 80 80)"/>
+      <ellipse cx="80" cy="26" rx="11" ry="23" fill="#f5c842" transform="rotate(90 80 80)"/>
+      <ellipse cx="80" cy="26" rx="11" ry="23" fill="#f5c842" transform="rotate(120 80 80)"/>
+      <ellipse cx="80" cy="26" rx="11" ry="23" fill="#f5c842" transform="rotate(150 80 80)"/>
+      <ellipse cx="80" cy="26" rx="10" ry="21" fill="#ffe060" transform="rotate(180 80 80)"/>
+      <ellipse cx="80" cy="26" rx="10" ry="21" fill="#ffe060" transform="rotate(210 80 80)"/>
+      <ellipse cx="80" cy="26" rx="10" ry="21" fill="#ffe060" transform="rotate(240 80 80)"/>
+      <ellipse cx="80" cy="26" rx="10" ry="21" fill="#ffe060" transform="rotate(270 80 80)"/>
+      <ellipse cx="80" cy="26" rx="10" ry="21" fill="#ffe060" transform="rotate(300 80 80)"/>
+      <ellipse cx="80" cy="26" rx="10" ry="21" fill="#ffe060" transform="rotate(330 80 80)"/>
+      <circle cx="80" cy="80" r="30" fill="#6b3a0a"/>
+      <circle cx="80" cy="80" r="22" fill="#8b4e12"/>
+      <circle cx="73" cy="73" r="3" fill="#4a2508" opacity=".7"/>
+      <circle cx="82" cy="71" r="3" fill="#4a2508" opacity=".7"/>
+      <circle cx="88" cy="79" r="3" fill="#4a2508" opacity=".7"/>
+      <circle cx="83" cy="88" r="3" fill="#4a2508" opacity=".7"/>
+      <circle cx="73" cy="88" r="3" fill="#4a2508" opacity=".7"/>
+      <circle cx="68" cy="79" r="3" fill="#4a2508" opacity=".7"/>
+      <circle cx="80" cy="80" r="3" fill="#4a2508" opacity=".7"/>
+      <circle cx="67" cy="68" r="4" fill="white" opacity=".2"/>
+    </svg>
+    <div class="sf-stem"></div>
+    <div class="sf-hint">✦ tócame ✦</div>
+  </div>
+</div>
+
+<!-- ESCENA 2: TARJETA -->
+<div id="scene-card">
+  <div class="card-header" id="card-header">
+    <span class="hicon">♥</span>&nbsp; Para ti, mi amor &nbsp;<span class="hicon">♥</span>
+  </div>
+
+  <div class="inner">
+    <!-- MENSAJE primero en DOM, orden cambia en móvil via CSS -->
+    <div class="msg" id="msg-block">
+      <h2>Flores Amarillas para el<br>amor de mi vida:</h2>
+      <p>Me seguiré enamorando de ti todos los días,<br>porque no puedo evitar sonreír cuando pienso en ti. ♥</p>
+      <p>Porque al mirarte confirmo que eres todo<br>lo que quiero en mi vida.</p>
+      <p class="firma">— I Love You! ✨</p>
+    </div>
+
+    <!-- ÁRBOL -->
+    <div class="tree-wrap" id="tree-wrap">
+      <canvas id="treeCanvas"></canvas>
+    </div>
+  </div>
+
+  <div class="counter-section" id="counter">
+    <div class="counter-lbl">Mi amor por ti comenzó hace…</div>
+    <div class="c-digits">
+      <div class="dblock"><span class="dnum" id="dias">000</span><span class="dunit">días</span></div>
+      <span class="dsep">·</span>
+      <div class="dblock"><span class="dnum" id="horas">00</span><span class="dunit">horas</span></div>
+      <span class="dsep">·</span>
+      <div class="dblock"><span class="dnum" id="minutos">00</span><span class="dunit">minutos</span></div>
+      <span class="dsep">·</span>
+      <div class="dblock"><span class="dnum" id="segundos">00</span><span class="dunit">segundos</span></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== PARTÍCULAS ===== */
+const PC=document.getElementById('particles'), HC=document.getElementById('hearts-c');
+['💛','💛','🌻','✨','💖'].forEach(e=>{
+  for(let i=0;i<3;i++){
+    const h=document.createElement('div'); h.className='hrt'; h.textContent=e;
+    h.style.cssText=`left:${Math.random()*100}%;font-size:${Math.random()*1.3+.7}rem;animation-duration:${Math.random()*9+9}s;animation-delay:${Math.random()*11}s;`;
+    HC.appendChild(h);
+  }
+});
+for(let i=0;i<28;i++){
+  const p=document.createElement('div'); p.className='ptc'; const s=Math.random()*5+3;
+  p.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;background:${Math.random()>.5?'#f5c842':'#e8336a'};animation-duration:${Math.random()*8+7}s;animation-delay:${Math.random()*9}s;`;
+  PC.appendChild(p);
+}
+
+/* ===== CONTADOR ===== */
+const START=new Date('2024-05-23T00:00:00');
+function tick(){
+  const tot=Math.floor(Math.max(0,Date.now()-START)/1000);
+  document.getElementById('dias').textContent=String(Math.floor(tot/86400)).padStart(3,'0');
+  document.getElementById('horas').textContent=String(Math.floor(tot%86400/3600)).padStart(2,'0');
+  document.getElementById('minutos').textContent=String(Math.floor(tot%3600/60)).padStart(2,'0');
+  document.getElementById('segundos').textContent=String(tot%60).padStart(2,'0');
+}
+tick();
+
+/* ===== ÁRBOL ===== */
+// Detectar si es móvil para escalar el canvas
+const isMobile = window.innerWidth <= 480;
+const SCALE = isMobile ? 1.15 : 1;
+const CW = Math.round(195 * SCALE);
+const CH = Math.round(270 * SCALE);
+
+const canvas = document.getElementById('treeCanvas');
+canvas.width  = CW;
+canvas.height = CH;
+// En móvil, árbol centrado más ancho
+if(isMobile){
+  canvas.style.width  = CW + 'px';
+  canvas.style.height = CH + 'px';
+}
+const ctx = canvas.getContext('2d');
+
+// Ramas escaladas
+function s(v){ return v * SCALE; }
+
+const BRANCHES_RAW=[
+  [97,268, 97,200, 14],
+  [97,235, 48,198,  6],
+  [97,225, 146,198, 6],
+  [97,200, 60,158,  5],
+  [97,200, 134,158, 5],
+  [97,200, 97,148,  5],
+  [60,158, 30,122,  3.5],
+  [134,158,164,122, 3.5],
+  [97,148, 70,112,  3],
+  [97,148, 124,112, 3],
+  [97,148, 97,105,  3],
+  [48,198, 22,168,  3],
+  [146,198,170,168, 3],
+];
+const BRANCHES = BRANCHES_RAW.map(b=>[s(b[0]),s(b[1]),s(b[2]),s(b[3]),s(b[4])]);
+
+const FLOWERS_RAW=[
+  // corona baja
+  [20, 165, 10, 8,   0],
+  [30, 165, 10, 8,   0],
+  [30, 170, 10, 8,   0],
+  [30, 180, 10, 8,   0],
+  [30, 185, 10, 8,   0],
+  [48, 196, 13, 8,  80],
+  [170,165, 10, 8, 100],
+  [155,178, 12, 8, 160],
+  [162,178, 12, 8, 160],
+  [160,176, 12, 8, 160],
+  [146,196, 12, 8, 160],
+  // ramas medias izq/der
+  [58, 155, 14, 8, 220],
+  [136,155, 13, 8, 300],
+  // laterales medios
+  [35, 130, 11, 8, 380],
+  [28, 118, 10, 8, 420],
+  [162,128, 11, 8, 400],
+  [168,116, 10, 8, 450],
+  // centro árbol lleno
+  [80, 148, 13, 10, 480],
+  [115,148, 12, 8, 520],
+  [97, 145, 15,10, 560],
+  // nivel cima
+  [68, 108, 12, 8, 620],
+  [126,108, 12, 8, 660],
+  [97, 102, 16,10, 700],
+  // extra relleno nivel medio
+  [48, 140, 11, 8, 750],
+  [148,140, 11, 8, 780],
+  [75, 125, 12, 8, 820],
+  [120,125, 11, 8, 850],
+  // flores miniatura decorativas
+  [35, 148, 8,  7, 900],
+  [160,148, 8,  7, 930],
+  // cima suprema
+  [82,  80, 14,10, 970],
+  [112,  80, 12, 8,1010],
+  [97,  68, 15,10,1050],
+];
+const FLOWERS = FLOWERS_RAW.map(f=>[s(f[0]),s(f[1]),s(f[2]),f[3],f[4]]);
+
+const bProg=new Array(BRANCHES.length).fill(0);
+const fScale=new Array(FLOWERS.length).fill(0);
+const fAlive=new Array(FLOWERS.length).fill(false);
+let pulseT=0;
+
+function easeOut(t){ return 1-(1-t)*(1-t)*(1-t); }
+function easeOutBack(t){ const c=1.70158; return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2); }
+
+function drawPetal(angle,rLen,rW,c1,c2){
+  ctx.save(); ctx.rotate(angle);
+  const g=ctx.createLinearGradient(0,0,0,-rLen);
+  g.addColorStop(0,c2); g.addColorStop(1,c1);
+  ctx.beginPath();
+  ctx.moveTo(0,0);
+  ctx.bezierCurveTo(-rW,-rLen*.35,-rW*.8,-rLen*.8,0,-rLen);
+  ctx.bezierCurveTo(rW*.8,-rLen*.8,rW,-rLen*.35,0,0);
+  ctx.fillStyle=g; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(0,-rLen*.82);
+  ctx.strokeStyle='rgba(190,130,0,0.18)'; ctx.lineWidth=.7; ctx.stroke();
+  ctx.restore();
+}
+
+function drawSunflower(cx,cy,rp,np,sc){
+  if(sc<=0) return;
+  ctx.save(); ctx.translate(cx,cy); ctx.scale(sc,sc);
+  for(let i=0;i<np;i++) drawPetal((Math.PI*2/np)*i+Math.PI/np*.6,rp*1.08,rp*.38,'#d49800','#f0bc10');
+  for(let i=0;i<np;i++) drawPetal((Math.PI*2/np)*i,rp,rp*.36,'#ffdc20','#ffe860');
+  const dr=rp*.44;
+  const gd=ctx.createRadialGradient(-dr*.25,-dr*.25,0,0,0,dr);
+  gd.addColorStop(0,'#9a5518'); gd.addColorStop(.5,'#6e3408'); gd.addColorStop(1,'#3e1a02');
+  ctx.beginPath(); ctx.arc(0,0,dr,0,Math.PI*2); ctx.fillStyle=gd; ctx.fill();
+  const sr=dr*.85;
+  [[0,0],[.42,0],[-.3,.32],[.1,-.46],[-.44,-.12],[.34,.32],[.05,.46],[-.4,.2],[.28,-.34]].forEach(([dx,dy])=>{
+    ctx.beginPath(); ctx.arc(dx*sr,dy*sr,dr*.12,0,Math.PI*2);
+    ctx.fillStyle='rgba(30,10,0,0.55)'; ctx.fill();
+  });
+  ctx.beginPath(); ctx.arc(0,0,dr,0,Math.PI*2);
+  ctx.strokeStyle='rgba(180,110,5,0.5)'; ctx.lineWidth=.9; ctx.stroke();
+  const gl=ctx.createRadialGradient(-dr*.38,-dr*.38,0,-dr*.38,-dr*.38,dr*.48);
+  gl.addColorStop(0,'rgba(255,255,255,0.28)'); gl.addColorStop(1,'rgba(255,255,255,0)');
+  ctx.beginPath(); ctx.arc(0,0,dr,0,Math.PI*2); ctx.fillStyle=gl; ctx.fill();
+  ctx.restore();
+}
+
+function drawBranch(x1,y1,x2,y2,w,p){
+  const mx=x1+(x2-x1)*p, my=y1+(y2-y1)*p;
+  const g=ctx.createLinearGradient(x1,y1,mx,my);
+  g.addColorStop(0,'#5a2e0e'); g.addColorStop(.4,'#8a4e1c'); g.addColorStop(1,'#6a3810');
+  ctx.save();
+  ctx.shadowColor='rgba(60,20,0,.15)'; ctx.shadowBlur=3; ctx.shadowOffsetX=1;
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(mx,my);
+  ctx.strokeStyle=g; ctx.lineWidth=w; ctx.lineCap='round'; ctx.stroke();
+  if(w>=s(8)){
+    ctx.beginPath(); ctx.moveTo(x1+w*.14,y1); ctx.lineTo(mx+w*.14,my);
+    ctx.strokeStyle='rgba(170,100,40,.32)'; ctx.lineWidth=w*.28; ctx.lineCap='round'; ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function render(){
+  ctx.clearRect(0,0,CW,CH);
+  BRANCHES.forEach((b,i)=>{ if(bProg[i]>0) drawBranch(b[0],b[1],b[2],b[3],b[4],bProg[i]); });
+  const order=[...FLOWERS.keys()].sort((a,b)=>FLOWERS[a][2]-FLOWERS[b][2]);
+  order.forEach(i=>{ if(fScale[i]>0) drawSunflower(FLOWERS[i][0],FLOWERS[i][1],FLOWERS[i][2],FLOWERS[i][3],Math.min(1.25,fScale[i])); });
+}
+
+function animateTree(){
+  const bDur=420, bGap=130, fDur=480;
+  const t0=performance.now();
+  BRANCHES.forEach((b,i)=>{
+    const start=t0+i*bGap;
+    function go(now){ const t=Math.max(0,Math.min(1,(now-start)/bDur)); bProg[i]=easeOut(t); render(); if(t<1)requestAnimationFrame(go); }
+    requestAnimationFrame(function w(now){ now>=start?requestAnimationFrame(go):requestAnimationFrame(w); });
+  });
+  const tb=t0+BRANCHES.length*bGap+bDur;
+  FLOWERS.forEach((f,i)=>{
+    fScale[i]=0; fAlive[i]=false;
+    const start=tb+f[4];
+    function go(now){ const t=Math.max(0,Math.min(1,(now-start)/fDur)); fScale[i]=easeOutBack(t); render(); if(t<1)requestAnimationFrame(go); else{fScale[i]=1;fAlive[i]=true;} }
+    requestAnimationFrame(function w(now){ now>=start?requestAnimationFrame(go):requestAnimationFrame(w); });
+  });
+  const ps=tb+FLOWERS[FLOWERS.length-1][4]+fDur+150;
+  function pulse(now){
+    if(now<ps){requestAnimationFrame(pulse);return;}
+    pulseT=(now-ps)/1000;
+    FLOWERS.forEach((f,i)=>{ if(fAlive[i]) fScale[i]=1+Math.sin(pulseT*1.6+i*.65)*.046; });
+    render(); requestAnimationFrame(pulse);
+  }
+  requestAnimationFrame(pulse);
+}
+
+/* ===== REVEAL ===== */
+function startReveal(){
+  const sf=document.getElementById('scene-sunflower');
+  sf.style.opacity='0'; sf.style.transform='scale(.4)';
+  setTimeout(()=>{
+    sf.style.display='none';
+    const card=document.getElementById('scene-card');
+    card.style.display='block'; card.style.opacity='0'; card.style.transform='translateY(36px)';
+    card.style.transition='opacity .9s,transform .9s';
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{ card.style.opacity='1'; card.style.transform='translateY(0)'; }));
+    setTimeout(()=>document.getElementById('card-header').style.opacity='1', 380);
+    setTimeout(()=>animateTree(), 680);
+    setTimeout(()=>document.getElementById('msg-block').style.opacity='1', 4000);
+    setTimeout(()=>{ document.getElementById('counter').style.opacity='1'; setInterval(tick,1000); }, 5400);
+  },520);
+}
+</script>
+</body>
+</html>
